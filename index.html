@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TecnoAprende PRO</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+
+<link rel="stylesheet" href="css/styles.css">
+
+</head>
+
+<body class="text-white bg-black">
+
+<!-- FONDO IA GLOBAL -->
+<canvas id="aiCanvas"></canvas>
+
+<section class="relative flex flex-col items-center text-center">
+
+<!-- MATRIX LAYER -->
+<canvas id="matrixCanvas" class="absolute inset-0 z-0"></canvas>
+
+<!-- FONDO PARTÍCULAS -->
+<div id="particles-js" class="absolute inset-0 z-0"></div>
+
+<!-- NAVBAR -->
+<div class="absolute top-6 left-10 flex items-center gap-3 z-20">
+<img src="img/logo de TecnoAprende Sin Fondo.png" class="h-10">
+<span class="font-bold text-2xl tracking-wide">TecnoAprende</span>
+</div>
+
+<div class="absolute top-6 right-10 flex items-center gap-6 z-20">
+<div class="text-emerald-400 font-semibold">
+<span id="totalXP"></span> ¡Vamoooos! ➡️
+</div>
+
+<a href="login.html"
+class="px-4 py-2 bg-emerald-500 rounded-lg text-black font-bold hover:bg-emerald-400 transition">
+Login
+</a>
+</div>
+
+<!-- HERO -->
+<div class="relative z-10 max-w-4xl px-6 mt-20">
+
+  <h1 class="text-6xl md:text-8xl font-extrabold glitch">
+  <span id="typingTitle"></span><span class="cursor">_</span>
+</h1>
+
+  <p class="hero-text mt-6">
+    Educación convertida en experiencia RPG interactiva.
+  </p>
+
+  <p class="hero-subtext mt-2 italic">
+    "Aprender nunca fue tan divertido y emocionante."
+  </p>
+
+</div>
+
+<!-- SOBRE NOSOTROS -->
+<div class="relative z-10 mt-20 max-w-3xl px-6 text-left bg-gray-900/50 rounded-xl p-8">
+
+<h2 class="neon text-4xl mb-4">
+Sobre TecnoAprende
+</h2>
+
+<p class="text-gray-200">
+TecnoAprende es una plataforma educativa que convierte el aprendizaje en una experiencia interactiva.
+A través de lecciones gamificadas, retos y recompensas, los estudiantes adquieren conocimientos de forma
+entretenida y efectiva.
+</p>
+
+</div>
+
+<!-- =========================
+SECCION FRASES Y CONSEJOS
+========================= -->
+<section class="seccion-frases">
+
+<h2>💡 Inspiración y Consejos</h2>
+
+<div class="frase-container">
+
+<canvas id="matrixParticles"></canvas>
+
+<div class="frase-box">
+
+<p id="frase"></p>
+
+<span id="autor"></span>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Canvas para efecto Matrix -->
+<canvas id="matrix-canvas"></canvas>
+
+<!-- MISIÓN Y VISIÓN -->
+<div class="relative z-10 mt-2 flex flex-col md:flex-row justify-center gap-10 px-6">
+
+<div class="infoCard bg-emerald-700/70 p-6 rounded-xl cursor-pointer hover:bg-emerald-500 transition"
+data-target="mision">
+
+<h3 class="text-2xl font-bold">MISIÓN</h3>
+<p class="mt-2 text-gray-200">Conocer más sobre nuestra misión</p>
+
+</div>
+
+<div class="infoCard bg-cyan-700/70 p-6 rounded-xl cursor-pointer hover:bg-cyan-500 transition"
+data-target="vision">
+
+<h3 class="text-2xl font-bold">VISIÓN</h3>
+<p class="mt-2 text-gray-200">Conocer más sobre nuestra visión</p>
+
+</div>
+
+</div>
+
+<!-- CONTENIDO -->
+<div class="mt-8 max-w-2xl mx-auto relative z-10">
+
+<div id="mision" class="infoContent hidden bg-gray-800/70 p-6 rounded-lg mt-4">
+
+<h2 class="neon text-3xl mb-4">MISIÓN</h2>
+
+<p>
+Nuestra misión es ofrecer una educación innovadora, interactiva y gamificada,
+que motive a los estudiantes a aprender y aplicar sus conocimientos de manera práctica.
+</p>
+
+</div>
+
+<div id="vision" class="infoContent hidden bg-gray-800/70 p-6 rounded-lg mt-4">
+
+<h2 class="neon text-3xl mb-4">VISIÓN</h2>
+
+<p>
+Nuestra visión es ser líderes en educación digital gamificada en Latinoamérica,
+transformando la manera en que los estudiantes interactúan con el conocimiento.
+</p>
+
+</div>
+
+</div>
+
+<!-- CONTACTO -->
+<div class="relative z-10 mt-16 bg-gray-900/60 p-8 rounded-xl max-w-3xl text-center mb-16">
+
+<h2 class="neon text-3xl mb-4">Contacto</h2>
+
+<p class="text-gray-200">Email: contacto@tecnoaprende.com</p>
+<p class="text-gray-200">Teléfono: +57 300 123 4567</p>
+
+<p class="text-gray-400 mt-2 italic">
+¡Síguenos en redes y mantente al día con nuestras novedades!
+</p>
+
+</div>
+  
+<!-- FOOTER AUTORES -->
+<footer class="footer-matrix">
+  <p class="titulo">La página fue creada por:</p>
+  <p id="typing"></p>
+</footer>
+
+<!-- SCRIPTS -->
+<script src="js/effects.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/login.js"></script>
+<script src="JS diseño/aiBackground.js"></script>
+
+<!-- CURSOR IA -->
+<script type="module">
+
+import BlobCursor from "./JS diseño/effectscursor.js";
+
+window.addEventListener("DOMContentLoaded", () => {
+
+new BlobCursor({
+trailCount:3,
+zIndex:100
+});
+
+});
+
+</script>
+
+</body>
+</html>

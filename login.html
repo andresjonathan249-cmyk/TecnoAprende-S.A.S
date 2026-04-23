@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TecnoAprende - Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/stylelogin.css">
+</head>
+
+<body>
+
+<!-- Canvas Matrix -->
+<canvas id="matrixCanvas"></canvas>
+
+<!-- Loader -->
+<div id="loader">
+  <h1>Cargando TecnoAprende...</h1>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- Botón Volver -->
+<button class="back-btn" onclick="volverInicio()">⬅ Volver</button>
+
+<!-- Login -->
+<div id="login" class="hidden">
+  <img src="img/logo de TecnoAprende Sin Fondo.png" class="logo" width="120">
+  <h2 id="loginTitle"></h2>
+  <input type="text" id="email" placeholder="Usuario">
+  <input type="password" id="password" placeholder="Contraseña">
+  <button id="btnLogin">Entrar</button>
+  <p id="loginError" class="error-msg"></p>
+</div>
+
+<!-- Panel (si lo usas) -->
+<div id="panel" class="hidden holo-panel">
+  <h1>Bienvenido <span id="userName"></span></h1>
+  <div class="card">
+    ⭐ XP: <span id="xp">0</span><br>
+    🏆 Nivel: <span id="nivel">1</span>
+  </div>
+  <div class="card">
+    🎯 Misión diaria:
+    <button onclick="ganarXP()">Completar (+50 XP)</button>
+  </div>
+  <div id="profesorPanel" class="card hidden">
+    👨‍🏫 Panel Profesor<br><br>
+    <button id="btnVerUsuariosProfesor">Ver Usuarios</button>
+    <div id="listaUsuariosProfesor"></div>
+  </div>
+  <div id="adminPanel" class="card hidden">
+    👨‍🏫 Panel Administrador<br><br>
+    <button id="btnVerUsuariosAdmin">Ver Usuarios</button>
+    <button id="btnCerrarSesion">Cerrar sesión</button>
+    <div id="listaUsuariosAdmin"></div>
+  </div>
+</div>
+
+<!-- ✅ SCRIPTS AL FINAL DEL BODY -->
+<script src="js/effectslogin.js"></script>
+<script src="js/effectsindex.js"></script>
+
+<script>
+// Loader y mostrar login
+window.addEventListener("load", ()=>{
+  setTimeout(()=>{
+    document.getElementById("loader").style.display = "none";
+    const loginDiv = document.getElementById("login");
+    loginDiv.classList.remove("hidden");
+    loginDiv.style.display = "block";
+    document.getElementById("email").value = "";
+    document.getElementById("password").value = "";
+    document.getElementById("loginError").textContent = "";
+    animateText("loginTitle", "Ingresa y empieza a aprender", 50);
+  }, 2000);
+});
+
+function animateText(id, text, interval){
+  const element = document.getElementById(id);
+  let i = 0;
+  element.textContent = "";
+  const timer = setInterval(()=>{
+    element.textContent += text[i];
+    i++;
+    if(i >= text.length) clearInterval(timer);
+  }, interval);
+}
+
+function volverInicio(){
+  const sonido = new Audio("https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3");
+  sonido.play();
+  document.body.style.transition = "opacity 0.6s";
+  document.body.style.opacity = 0;
+  setTimeout(()=>{ window.location.href = "index.html"; }, 600);
+}
+</script>
+
+<!-- ✅ Firebase y login AL FINAL -->
+<script type="module" src="js/firebase-config.js"></script>
+<script type="module" src="js/login.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Séptimo Gamer Interactivo PRO</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="CSS/stylesseptimo.css">
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<!-- 🎥 Fondo gamer -->
+<video autoplay muted loop class="video-bg">
+  <source src="https://cdn.coverr.co/videos/coverr-cyberpunk-city-9710/1080p.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<!-- 🔔 LOGO (botón notificaciones) -->
+<div class="logoEmpresa" id="btnNotificaciones">
+  <img src="img/logo de TecnoAprende Sin Fondo.png" alt="Logo de TecnoAprende">
+</div>
+
+<!-- 🔔 PANEL NOTIFICACIONES -->
+<div id="panelNotificaciones" class="panelNotificaciones hidden">
+  <h3>🔔 Notificaciones</h3>
+  <div id="listaNotificaciones"></div>
+</div>
+
+<!-- 🔙 Volver — ✅ onclick agregado -->
+<div class="backBtn hidden" id="backBtn" onclick="goBack()">⬅ Volver</div>
+
+<header>
+  <h1>🚀 Plataforma Séptimo</h1>
+  <h2 id="welcomeUser"></h2>
+
+  <div class="xpContainer">
+    <div class="xpBar" id="xpBar"></div>
+  </div>
+
+  <div class="levelText" id="levelText"></div>
+
+  <button id="btnLogout" style="margin-top:10px;">
+    Cerrar Sesión
+  </button>
+</header>
+
+<!-- 🔥 MATERIAS -->
+<div id="subjects" class="container">
+  <div class="button">👽 Inglés 🔥<span class="tooltip"> Aprender inglés es abrir la puerta a nuevas oportunidades. ¡Comienza con confianza y da lo mejor de ti! </span></div>
+</div>
+
+<!-- 🔥 CONTENIDO -->
+<div id="periods" class="container hidden"></div>
+<div id="contentArea" class="contentArea hidden"></div>
+<div id="rankingArea" class="rankingBox"></div>
+
+<!-- 🔥 SCRIPTS — ✅ dashboard.js agregado -->
+<script type="module" src="JS diseño/fondoseptimo.js"></script>
+<script type="module" src="JS/effectseptimo.js"></script>
+<script type="module" src="JS diseño/stikers.js"></script>
+<script type="module" src="JS diseño/cursores.js"></script>
+
+</body>
+</html>

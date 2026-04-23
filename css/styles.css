@@ -1,0 +1,769 @@
+/* ===============================
+RESET
+=============================== */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:black;
+color:white;
+overflow-x:hidden;
+cursor:default;
+}
+
+
+/* ===============================
+CANVAS FONDOS
+=============================== */
+
+#matrixCanvas,
+#aiCanvas{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-2;
+}
+
+#particles-js{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+}
+
+
+/* ===============================
+SECCION SOBRE
+=============================== */
+
+.sobre{
+max-width:1100px;
+margin:auto;
+padding:80px 20px;
+}
+
+.sobre h1{
+font-size:48px;
+margin-bottom:20px;
+text-shadow:0 0 15px rgba(0,255,200,0.8);
+}
+
+.sobre p{
+font-size:18px;
+line-height:1.6;
+margin-bottom:40px;
+background:rgba(0,0,0,0.6);
+padding:20px;
+border-radius:10px;
+backdrop-filter:blur(10px);
+border:1px solid rgba(0,255,200,0.2);
+}
+
+
+/* ===============================
+BOTONES MISION VISION
+=============================== */
+
+.infoContainer{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+justify-content:center;
+margin-top:20px;
+perspective:1000px;
+}
+
+.infoCard{
+
+width:330px;
+height:130px;
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+border-radius:16px;
+
+cursor:pointer;
+
+background:rgba(0,255,200,0.08);
+border:1px solid rgba(0,255,200,0.4);
+
+backdrop-filter:blur(10px);
+
+transition:0.4s;
+
+position:relative;
+overflow:hidden;
+
+transform-style:preserve-3d;
+
+}
+
+/* borde IA animado */
+
+.infoCard::after{
+content:"";
+position:absolute;
+inset:-2px;
+border-radius:16px;
+
+background:linear-gradient(
+90deg,
+transparent,
+#00ffd0,
+transparent
+);
+
+opacity:0;
+transition:0.5s;
+}
+
+.infoCard:hover::after{
+opacity:1;
+animation:borderMove 2s linear infinite;
+}
+
+/* brillo futurista */
+
+.infoCard::before{
+
+content:"";
+position:absolute;
+
+width:200%;
+height:200%;
+
+background:linear-gradient(
+120deg,
+transparent,
+rgba(0,255,200,0.6),
+transparent
+);
+
+top:-50%;
+left:-50%;
+
+transform:rotate(25deg);
+opacity:0;
+
+transition:0.5s;
+
+}
+
+.infoCard:hover::before{
+opacity:1;
+animation:shine 1.5s linear;
+}
+
+.infoCard:hover{
+
+transform:rotateX(8deg) rotateY(-8deg) scale(1.07);
+
+box-shadow:
+0 0 10px rgba(0,255,200,0.5),
+0 0 30px rgba(0,255,200,0.3),
+inset 0 0 10px rgba(0,255,200,0.3);
+
+}
+
+.infoCard h2{
+
+font-size:32px;
+letter-spacing:4px;
+color:#00ffd0;
+
+text-shadow:0 0 10px rgba(0,255,200,0.9);
+
+}
+
+.infoCard p{
+margin-top:8px;
+font-size:15px;
+opacity:0.9;
+}
+
+
+/* ===============================
+CONTENIDO DESPLEGABLE
+=============================== */
+
+.infoContent{
+
+max-width:900px;
+
+margin:40px auto;
+
+padding:35px;
+
+background:rgba(0,0,0,0.75);
+
+border-radius:14px;
+
+border:1px solid rgba(0,255,200,0.5);
+
+backdrop-filter:blur(15px);
+
+box-shadow:
+0 0 20px rgba(0,255,200,0.2),
+inset 0 0 15px rgba(0,255,200,0.2);
+
+animation:openCard 0.5s ease;
+
+}
+
+.infoContent h3{
+
+font-size:30px;
+
+margin-bottom:15px;
+
+color:#00ffd0;
+
+text-shadow:0 0 10px rgba(0,255,200,0.8);
+
+}
+
+.infoContent p{
+
+font-size:18px;
+
+line-height:1.7;
+
+color:#d9ffff;
+
+}
+
+
+/* ===============================
+CLASE OCULTA
+=============================== */
+
+.hidden{
+display:none;
+}
+
+
+/* ===============================
+ANIMACIONES
+=============================== */
+
+@keyframes openCard{
+
+from{
+opacity:0;
+transform:translateY(-20px) scale(0.95);
+}
+
+to{
+opacity:1;
+transform:translateY(0) scale(1);
+}
+
+}
+
+@keyframes shine{
+
+0%{
+transform:translateX(-100%) rotate(25deg);
+}
+
+100%{
+transform:translateX(100%) rotate(25deg);
+}
+
+}
+
+@keyframes borderMove{
+
+0%{
+background-position:0%;
+}
+
+100%{
+background-position:200%;
+}
+
+}
+
+
+/* ===============================
+RESPONSIVE
+=============================== */
+
+@media (max-width:768px){
+
+.infoContainer{
+flex-direction:column;
+align-items:center;
+}
+
+.infoCard{
+width:90%;
+}
+
+.sobre h1{
+font-size:36px;
+}
+
+}
+
+/* ===============================
+TITULO PRINCIPAL TECNOAPRENDE
+=============================== */
+
+.glitch{
+
+position:relative;
+color:white;
+
+text-shadow:
+0 0 10px #00ffff,
+0 0 20px #00ffff,
+0 0 40px #00ffff,
+0 0 80px #00ffff;
+
+animation:glitchMove 3s infinite alternate;
+letter-spacing:4px;
+
+}
+
+/* efecto glitch */
+
+.glitch::before,
+.glitch::after{
+
+content:attr(data-text);
+
+position:absolute;
+left:0;
+top:0;
+
+width:100%;
+height:100%;
+
+opacity:0.7;
+
+}
+
+.glitch::before{
+color:#00ffff;
+animation:glitchTop 2s infinite linear;
+}
+
+.glitch::after{
+color:#ff00ff;
+animation:glitchBottom 2s infinite linear;
+}
+
+/* animaciones */
+
+@keyframes glitchTop{
+
+0%{transform:translate(0)}
+20%{transform:translate(-2px,-2px)}
+40%{transform:translate(2px,2px)}
+60%{transform:translate(-1px,1px)}
+80%{transform:translate(1px,-1px)}
+100%{transform:translate(0)}
+
+}
+
+@keyframes glitchBottom{
+
+0%{transform:translate(0)}
+20%{transform:translate(2px,2px)}
+40%{transform:translate(-2px,-1px)}
+60%{transform:translate(1px,-2px)}
+80%{transform:translate(-1px,1px)}
+100%{transform:translate(0)}
+
+}
+
+@keyframes glitchMove{
+
+0%{transform:translateY(0)}
+50%{transform:translateY(-5px)}
+100%{transform:translateY(0)}
+
+}
+
+
+/* ===============================
+SUBTEXTO PRINCIPAL
+=============================== */
+
+.hero-text{
+
+font-size:1.5rem;
+font-weight:bold;
+
+color:#00ffff;
+
+text-shadow:
+0 0 10px #00ffff,
+0 0 20px #00ffff,
+0 0 40px #00ffff;
+
+animation:neonPulse 2s infinite alternate;
+
+}
+
+/* frase */
+
+.hero-subtext{
+
+font-size:1.2rem;
+
+color:#ff66ff;
+
+text-shadow:
+0 0 8px #ff00ff,
+0 0 20px #ff00ff;
+
+animation:floatText 4s ease-in-out infinite;
+
+}
+
+/* animaciones */
+
+@keyframes neonPulse{
+
+0%{
+text-shadow:
+0 0 10px #00ffff,
+0 0 20px #00ffff;
+}
+
+100%{
+text-shadow:
+0 0 20px #00ffff,
+0 0 40px #00ffff,
+0 0 60px #00ffff;
+}
+
+}
+
+@keyframes floatText{
+
+0%{transform:translateY(0)}
+50%{transform:translateY(-6px)}
+100%{transform:translateY(0)}
+
+}
+
+
+/* ===============================
+TITULO SOBRE TECNOAPRENDE
+=============================== */
+
+.neon{
+
+color:#00ffd0;
+
+text-shadow:
+0 0 10px #00ffd0,
+0 0 20px #00ffd0,
+0 0 40px #00ffd0;
+
+animation:neonGlow 3s infinite;
+
+}
+
+@keyframes neonGlow{
+
+0%{
+text-shadow:
+0 0 10px #00ffd0,
+0 0 20px #00ffd0;
+}
+
+50%{
+text-shadow:
+0 0 20px #00ffd0,
+0 0 40px #00ffd0,
+0 0 80px #00ffd0;
+}
+
+100%{
+text-shadow:
+0 0 10px #00ffd0,
+0 0 20px #00ffd0;
+}
+
+}
+
+/* =========================
+TEXT TYPE EFFECT
+========================= */
+
+.typing-text{
+font-size:28px;
+color:white;
+font-weight:500;
+margin-top:10px;
+}
+
+.cursor{
+animation:blink 1s infinite;
+color:#00ffc3;
+font-weight:bold;
+}
+
+@keyframes blink{
+0%{opacity:1;}
+50%{opacity:0;}
+100%{opacity:1;}
+}
+
+.hero-text{
+font-size:28px;
+font-weight:600;
+color:#ffffff;
+text-shadow:0 0 10px #00ffcc;
+}
+
+.hero-subtext{
+font-size:20px;
+color:#cbd5e1;
+animation:floatText 4s ease-in-out infinite;
+}
+
+@keyframes floatText{
+
+0%{transform:translateY(0px);}
+50%{transform:translateY(-5px);}
+100%{transform:translateY(0px);}
+
+}
+
+.footer-matrix{
+  width:100%;
+  text-align:center;
+  font-family:'Courier New', monospace;
+  font-size:25px;
+  color:#7932d5;
+
+  padding:25px;
+
+  background:rgba(0,0,0,0.45);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+
+  border-top:1px solid rgba(0,255,156,0.4);
+  box-shadow:0 -5px 20px rgba(0,255,156,0.3);
+
+  text-shadow:
+  0 0 5px #f9f8f4,
+  0 0 10px #f9f8f4,
+  0 0 20px #f9f8f4;
+}
+
+.titulo{
+  margin-bottom:25px;
+  font-weight:bold;
+}
+
+#typing{
+font-family:monospace;
+font-size:21px;
+letter-spacing:2px;
+min-height:30px;
+}
+
+@keyframes cursor{
+  0%{opacity:1;}
+  50%{opacity:0;}
+  100%{opacity:1;}
+}
+
+/* colores glow */
+.verde{
+  color:#f277c7;
+  text-shadow:0 0 10px #f277c7;
+}
+
+.cian{
+  color:#a855f7;
+  text-shadow:0 0 10px #a855f7;
+}
+
+.morado{
+  color:#6adbf4;
+  text-shadow:0 0 10px #6adbf4;
+}
+
+.amarillo{
+  color:#facc15;
+  text-shadow:0 0 10px #facc15;
+}
+
+.seccion-frases{
+  width:100%;
+  padding:80px 20px;
+  text-align:center;
+}
+
+.seccion-frases h2{
+  color:#00fff7;
+  font-family:'Courier New', monospace;
+  margin-bottom:40px;
+
+  text-shadow:
+  0 0 10px #00fff7,
+  0 0 20px #00fff7;
+}
+
+.frase-box{
+
+  max-width:750px;
+  margin:auto;
+
+  padding:35px;
+
+  background:rgba(0,0,0,0.45);
+
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+
+  border-radius:15px;
+
+  border:1px solid rgba(0,255,200,0.4);
+
+  box-shadow:
+  0 0 20px rgba(0,255,200,0.3);
+
+  font-size:22px;
+  line-height:1.6;
+
+  transition:all 1s ease;
+}
+
+.seccion-frases{
+width:100%;
+padding: 15px 10px;
+text-align:center;
+position:relative;
+}
+
+.seccion-frases h2{
+color:#00fff7;
+font-family:'Courier New', monospace;
+margin-bottom:40px;
+
+text-shadow:
+0 0 10px #00fff7,
+0 0 20px #00fff7;
+}
+
+.frase-container{
+position:relative;
+max-width:750px;
+margin:auto;
+overflow:hidden; /* evita que partículas salgan */
+}
+
+#matrixParticles{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:1;
+pointer-events:none;
+}
+
+.frase-box{
+
+position:relative;
+z-index:3;
+
+padding:35px;
+
+background:rgba(0,0,0,0.65); /* fondo más oscuro para que se lea bien */
+
+backdrop-filter:blur(10px);
+-webkit-backdrop-filter:blur(10px);
+
+border-radius:15px;
+
+border:1px solid rgba(0,255,200,0.4);
+
+box-shadow:
+0 0 20px rgba(0,255,200,0.3);
+
+font-size:22px;
+line-height:1.6;
+}
+
+#frase{
+color:#e2e2e2;
+margin-bottom:15px;
+}
+
+#autor{
+color:#00ff9c;
+font-weight:bold;
+
+text-shadow:0 0 10px #00ff9c;
+}
+
+/* cursor máquina de escribir */
+
+#frase::after{
+content:"|";
+margin-left:5px;
+animation:cursor 1s infinite;
+}
+
+@keyframes cursor{
+
+0%{opacity:1}
+50%{opacity:0}
+100%{opacity:1}
+
+}
+
+.frase-box{
+position:relative;
+padding:40px;
+text-align:center;
+transition:opacity 0.6s ease, transform 0.6s ease;
+}
+
+.frase-box.fade-out{
+opacity:0;
+transform:translateY(10px);
+}
+
+.frase-box.fade-in{
+opacity:1;
+transform:translateY(0);
+}
+
+#frase{
+font-size:22px;
+line-height:1.6;
+font-family:monospace;
+}
+
+.cursorTyping{
+display:inline-block;
+margin-left:5px;
+animation:blink 1s infinite;
+}
+
+@keyframes blink{
+0%{opacity:1}
+50%{opacity:0}
+100%{opacity:1}
+}

@@ -1,0 +1,476 @@
+/* ================= BASE ================= */
+
+body{
+margin:0;
+font-family:'Orbitron', sans-serif;
+color:white;
+text-align:center;
+overflow-x:hidden;
+overflow-y:auto;
+min-height:100vh;
+background:black;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+/* Scroll PRO */
+::-webkit-scrollbar{width:8px;}
+::-webkit-scrollbar-track{background:black;}
+::-webkit-scrollbar-thumb{
+background:linear-gradient(#00f2ff,#ff00c8);
+border-radius:10px;
+}
+
+/* ================= FONDO ================= */
+
+#bg{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-4;
+}
+
+.overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:
+linear-gradient(180deg,#000000cc 0%,#00000066 50%,#000000cc 100%),
+radial-gradient(circle at center,#00f2ff22,transparent 70%);
+z-index:-2;
+backdrop-filter: blur(4px);
+}
+
+/* ================= HEADER ================= */
+
+header{
+padding:30px 20px;
+background:rgba(0,0,0,0.4);
+backdrop-filter: blur(10px);
+border-bottom:1px solid #00f2ff33;
+box-shadow:0 0 30px #00f2ff22;
+}
+
+h1{
+font-size:32px;
+letter-spacing:2px;
+background: linear-gradient(90deg, #94112b, #ff00c8);
+background-clip: text;
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+color:white;
+animation: floatTitle 4s ease-in-out infinite alternate;
+text-shadow:0 0 20px #ff00c8;
+}
+
+@keyframes floatTitle{
+0%{transform:translateY(0);}
+100%{transform:translateY(-5px);}
+}
+
+/* ================= XP ================= */
+
+.xpContainer{
+width:320px;
+height:22px;
+margin:20px auto;
+border-radius:50px;
+overflow:hidden;
+border:1px solid #00f2ff55;
+background:rgba(255,255,255,0.05);
+}
+
+.xpBar{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#00f2ff,#00ff88,#ff00c8);
+transition:0.6s ease;
+box-shadow:0 0 20px #00ff88;
+}
+
+.levelText{
+font-size:14px;
+opacity:0.8;
+}
+
+/* ================= CONTENIDO ================= */
+
+.container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:30px;
+margin-top:50px;
+padding:0 20px;
+}
+
+.contentArea{
+margin-top:40px;
+}
+
+.rankingBox{
+max-width:450px;
+margin:60px auto;
+background:rgba(0,0,0,0.4);
+padding:20px;
+border-radius:20px;
+backdrop-filter: blur(12px);
+border:1px solid #ff00c833;
+}
+
+/* ================= BOTONES ================= */
+
+.button{
+padding:25px 55px;
+border-radius:20px;
+cursor:pointer;
+font-size:18px;
+font-weight:bold;
+background:rgba(255,255,255,0.08);
+border:1px solid #00f2ff44;
+transition:0.3s;
+}
+
+.button:hover{
+transform:translateY(-8px) scale(1.05);
+box-shadow:0 0 25px #00f2ff,0 0 40px #ff00c8;
+}
+
+/* ================= TARJETAS ================= */
+
+.topicCard{
+padding:20px;
+margin:15px auto;
+width:320px;
+border-radius:18px;
+background:rgba(255,255,255,0.05);
+border:1px solid #00f2ff33;
+transition:0.3s;
+}
+
+.topicCard:hover{
+transform:scale(1.05);
+box-shadow:0 0 25px #00ff88;
+}
+
+/* ================= RANKING ================= */
+
+.rankCard{
+padding:12px;
+margin:10px 0;
+border-radius:12px;
+background:rgba(255,255,255,0.05);
+}
+
+.topOne{
+border:2px solid gold;
+background:linear-gradient(135deg,#FFD700,#FFA500,#FFD700);
+color:black;
+font-weight:bold;
+}
+
+/* ================= BOTONES GENERALES ================= */
+
+button{
+padding:10px 20px;
+border-radius:12px;
+border:1px solid #ff00c8;
+background:rgba(0,0,0,0.6);
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#ff00c8;
+transform:scale(1.05);
+}
+
+/* ================= 🔙 BOTÓN VOLVER PRO ================= */
+
+.backBtn{
+position:fixed;
+top:20px;
+left:20px;
+
+display:flex;
+align-items:center;
+gap:8px;
+
+padding:10px 18px;
+border-radius:30px;
+
+background:rgba(0,0,0,0.5);
+backdrop-filter: blur(12px);
+
+border:1px solid #00f2ff55;
+color:white;
+
+font-size:14px;
+font-weight:bold;
+
+cursor:pointer;
+z-index:99999;
+
+box-shadow:
+0 0 10px #00f2ff44,
+0 0 20px #ff00c822;
+
+transition:all 0.3s ease;
+}
+
+/* icono */
+.backBtn::before{
+content:"⬅";
+}
+
+/* hover */
+.backBtn:hover{
+background:linear-gradient(90deg,#00f2ff,#ff00c8);
+box-shadow:
+0 0 15px #00f2ff,
+0 0 30px #ff00c8;
+transform:translateY(-3px) scale(1.05);
+}
+
+/* click */
+.backBtn:active{
+transform:scale(0.95);
+}
+
+/* ================= UTIL ================= */
+
+.hidden{display:none;}
+
+/* ================= LOGO ================= */
+
+.logoEmpresa{
+position:fixed;
+top:15px;
+left:50%;
+transform:translateX(-50%);
+z-index:9999;
+transition:all 0.4s ease;
+cursor:pointer;
+}
+
+.logoCorner{
+top:20px;
+right:20px;
+left:auto;
+transform:none;
+}
+
+.logoEmpresa img{
+width:110px;
+animation:floatLogo 1s ease-in-out infinite alternate;
+transition:0.4s;
+filter:
+drop-shadow(0 0 10px #00f2ff)
+drop-shadow(0 0 20px #ff00c8);
+}
+
+.logoCorner img{
+width:60px;
+opacity:0.85;
+}
+
+.logoEmpresa:hover img{
+transform:scale(1.1);
+}
+
+@keyframes floatLogo{
+0%{transform:translateY(0);}
+100%{transform:translateY(10px);}
+}
+
+/* ================= BASE ================= */
+body{
+  margin:0;
+  background:black;
+  overflow-x:hidden;
+
+}
+
+/* ================= CANVAS ================= */
+#bg{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:-1;
+
+  /* 🔥 clave para no romper tu cursor */
+  pointer-events:none;
+}
+
+/* ================= CONTENIDO ================= */
+.contenido{
+  position:relative;
+  z-index:2;
+  color:white;
+  text-align:center;
+  margin-top:40vh;
+  font-family:Arial;
+}
+
+/* ================= 🔔 NOTIFICACIONES ================= */
+
+/* PANEL */
+.panelNotificaciones{
+  position:fixed;
+  top:80px;
+  right:20px;
+  width:300px;
+  max-height:400px;
+  overflow-y:auto;
+
+  background:rgba(0,0,0,0.85);
+  backdrop-filter:blur(12px);
+
+  border-radius:20px;
+  padding:15px;
+
+  border:1px solid #00f2ff55;
+
+  box-shadow:
+  0 0 15px #00f2ff55,
+  0 0 30px #ff00c855;
+
+  z-index:99999;
+
+  animation:fadeInPanel 0.3s ease;
+}
+
+/* ANIMACIÓN PANEL */
+@keyframes fadeInPanel{
+  from{
+    opacity:0;
+    transform:translateY(-10px) scale(0.95);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+}
+
+/* TARJETAS DE NOTIFICACIÓN */
+.notiCard{
+  background:rgba(255,255,255,0.05);
+  margin:10px 0;
+  padding:12px;
+  border-radius:12px;
+
+  border:1px solid #ffffff11;
+
+  font-size:14px;
+
+  transition:0.3s;
+}
+
+/* HOVER */
+.notiCard:hover{
+  transform:scale(1.03);
+  box-shadow:
+  0 0 10px #00f2ff,
+  0 0 20px #ff00c8;
+}
+
+/* SCROLL BONITO */
+.panelNotificaciones::-webkit-scrollbar{
+  width:6px;
+}
+
+.panelNotificaciones::-webkit-scrollbar-thumb{
+  background:linear-gradient(#00f2ff,#ff00c8);
+  border-radius:10px;
+}
+
+/* ================= 🔔 EFECTO ICONO ================= */
+
+/* glow cuando hay notificaciones */
+.logoEmpresa.notificacionActiva img{
+  animation:latido 1s infinite alternate;
+  filter:
+  drop-shadow(0 0 15px #00f2ff)
+  drop-shadow(0 0 30px #ff00c8)
+  brightness(1.2);
+}
+
+@keyframes latido{
+  from{ transform:scale(1); }
+  to{ transform:scale(1.1); }
+}
+
+/* ================= 🔴 BOTÓN CON ONDA DE ALERTA ================= */
+
+/* Botón de notificaciones */
+#btnNotificaciones {
+  position: fixed;
+  bottom: 30px;   /* lo colocas donde quieras */
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  background: #222;  /* color base del botón */
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Onda de alerta */
+#btnNotificaciones.notif::before {
+  content:"";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 30px;
+  height: 30px;
+  background: rgba(255,0,0,0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: onda 1s infinite;
+  pointer-events: none; /* para que no bloquee clicks */
+}
+
+/* Punto rojo clásico */
+#btnNotificaciones.notif::after{
+  content:"";
+  position:absolute;
+  top:5px;
+  right:5px;
+  width:27px;
+  height:27px;
+  background:#ff0000;
+  border-radius:50%;
+  box-shadow: 0 0 12px #ff0000, 0 0 20px #ff4c4c;
+  animation: parpadeo 0.8s infinite alternate;
+}
+
+/* Animación de parpadeo */
+@keyframes parpadeo{
+  from{ opacity:1; transform:scale(1); }
+  to{ opacity:0.5; transform:scale(1.3); }
+}
+
+/* Animación de onda */
+@keyframes onda{
+  0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0.6; }
+  100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+}
+
+/* Hover opcional: botón más interactivo */
+#btnNotificaciones:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 15px #ff0000;
+}
